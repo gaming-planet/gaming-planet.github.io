@@ -6,7 +6,7 @@ import s from "./viewswitch.module.css";
 
 export type View = "creative" | "classic";
 
-/* Creative ⇄ Classic switch. Uses the View Transitions API to reveal the new view
+/* Normal ⇄ Classic switch. Uses the View Transitions API to reveal the new view
    as a circle growing out of the button that was clicked; falls back to an instant swap. */
 export default function ViewSwitch({ view, onChange }: { view: View; onChange: (v: View) => void }) {
   const pick = (next: View) => (e: MouseEvent<HTMLButtonElement>) => {
@@ -37,7 +37,7 @@ export default function ViewSwitch({ view, onChange }: { view: View; onChange: (
       <i className={s.knob} aria-hidden="true" />
       <button type="button" role="radio" aria-checked={view === "creative"} onClick={pick("creative")}>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.6 4.2 4.4.3-3.4 2.8 1.1 4.3L8 10.7l-3.7 2.4 1.1-4.3L2 6l4.4-.3z" /></svg>
-        Creative
+        Normal
       </button>
       <button type="button" role="radio" aria-checked={view === "classic"} onClick={pick("classic")}>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h6l3 3v8h-9z M5.5 7.5h5 M5.5 10h5 M9.5 2.5v3h3" /></svg>
