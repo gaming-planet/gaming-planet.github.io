@@ -204,3 +204,6 @@
   .root[data-hop="1"] .hop { animation: none !important; }
 }
 @media print { .root { display: none; } }
+
+/* Rail and section dots removed: Bit floats on its own. */
+.rail, .mark { display: none; }

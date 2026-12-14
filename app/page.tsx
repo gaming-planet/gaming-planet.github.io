@@ -4,6 +4,8 @@ import Image from "next/image";
 import { workProjects } from "./Projects";
 import Pet from "./Pet";
 import PhotoDeck from "./PhotoDeck";
+import ClassicView from "./ClassicView";
+import ViewSwitch, { type View } from "./ViewSwitch";
 import { memo, useCallback, useEffect, useRef, useState, type MouseEvent, type PointerEvent, type WheelEvent } from "react";
 import { ArrowDownRight, ArrowUpRight, ChevronLeft, ChevronRight, Gamepad2, Link, Mail, Radio, Sparkles, Terminal, X } from "lucide-react";
 import styles from "./neo.module.css";
@@ -275,6 +277,16 @@ export default function Home(){
   const page=useRef<HTMLElement>(null);
   const artRail=useRef<HTMLDivElement>(null);
   const [selectedGame,setSelectedGame]=useState<number|null>(null);
+  const [view,setView]=useState<View>("creative");
+  useEffect(()=>{
+    const q=new URLSearchParams(location.search).get("view");
+    const saved=q==="classic"||q==="creative"?q:localStorage.getItem("view");
+    if(saved==="classic")setView("classic");
+  },[]);
+  useEffect(()=>{
+    localStorage.setItem("view",view);
+    document.documentElement.dataset.view=view;
+  },[view]);
   const gameTrigger=useRef<HTMLElement|null>(null);
   const artPauseUntil=useRef(0);
   const artDrag=useRef({active:false,x:0,left:0});
@@ -542,7 +554,11 @@ export default function Home(){
   const art=selectedArt===null?null:artworks[selectedArt];
   const game=selectedGame===null?null:games[selectedGame];
 
-  return <main className={styles.page} ref={page}>
+  return <>
+  {view==="classic"&&<ClassicView experience={experience} games={games} skills={skills}/>}
+  <ViewSwitch view={view} onChange={setView}/>
+  {view==="creative"&&<Pet/>}
+  <main className={styles.page} ref={page} hidden={view==="classic"}>
     <div className={styles.progress} style={{transform:`scaleX(${scroll})`}} aria-hidden="true"/>
     <div className={styles.grid} aria-hidden="true"/>
     <div className={styles.glow} aria-hidden="true"/>
@@ -570,7 +586,7 @@ export default function Home(){
         <nav className={styles.actions} aria-label="Quick links">
           <a href="#experience"><small>01</small><span>Experience</span><ArrowDownRight size={18}/></a>
           <a href="/Rui-Jia_Meng_Resume.pdf" target="_blank" rel="noreferrer"><small>02</small><span>Résumé</span><ArrowUpRight size={18}/></a>
-          <a href="mailto:ruijiameng123@gmail.com"><small>03</small><span>Contact me</span><ArrowUpRight size={18}/></a>
+          <a href="https://www.linkedin.com/in/rui-jia-meng-347088239/" target="_blank" rel="noreferrer"><small>03</small><span>LinkedIn</span><ArrowUpRight size={18}/></a>
         </nav>
       </div>
       <span className={styles.heroGhost} aria-hidden="true">RUI—JIA</span>
@@ -735,6 +751,6 @@ export default function Home(){
         </div>
       </div>
     </footer>
-    <Pet/>
   </main>
+  </>
 }

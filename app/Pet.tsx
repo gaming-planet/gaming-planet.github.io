@@ -162,12 +162,6 @@ export default function Pet() {
 
   return (
     <div className={s.root} ref={root} aria-hidden="false">
-      <span className={s.rail} aria-hidden="true" />
-      {marks.map(m => (
-        <a key={m.id} href={`#${m.id}`} className={s.mark} style={{ top: m.y }} aria-label={`Jump to ${m.label}`}>
-          <span>{m.label}</span>
-        </a>
-      ))}
 
       <button type="button" className={s.pet} ref={pet} onClick={poke} aria-label="Bit, the scroll buddy. Click for a hint.">
         {bubble && <span key={bubble.key} className={s.bubble} role="status">{bubble.text}</span>}

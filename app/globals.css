@@ -47,3 +47,10 @@ img, svg { display: block; }
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .skipLink:focus-visible { transform: translateY(0); }
+
+/* Creative ⇄ Classic view transition: the new view is revealed by a growing circle (see ViewSwitch). */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 2; }
+html[data-view="classic"] { background: #fbfaf8; }
+main[hidden] { display: none !important; }
