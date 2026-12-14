@@ -167,7 +167,7 @@ export default function ClassicView({ experience, games, skills }: { experience:
                 <h3>Software Engineering</h3>
                 <time>May 2026</time>
               </div>
-              <p className={s.sub}>McGill University · Minor in Statistics · Montréal, QC</p>
+              <p className={s.sub}>McGill University · Montréal, QC</p>
             </div>
           </div>
         </section>

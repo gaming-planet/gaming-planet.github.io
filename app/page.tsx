@@ -710,14 +710,14 @@ export default function Home(){
     <section className={styles.education} id="education">
       <header>
         <div><p>05 // EDUCATION</p><h2>Education.</h2></div>
-        <p>Software engineering with a statistics minor — the mix behind the data work.</p>
+        <p>Software engineering at McGill — the foundation behind the data work.</p>
       </header>
       <div className={styles.eduGrid}>
         <article className={styles.degree}>
           <div className={styles.degreeTop}><time>MAY 2026</time><i>DEGREE</i></div>
           <h3>McGill University</h3>
           <p>Software Engineering</p>
-          <ul><li>Minor in Statistics</li><li>Montréal, QC</li></ul>
+          <ul><li>Montréal, QC</li></ul>
         </article>
         <div className={styles.skills}>
           <p>TECHNICAL FOUNDATION</p>
