@@ -24,3 +24,7 @@ Thumbs.db
 
 # OneDrive keeps this one cloud-only; not needed for the site
 CLAUDE.md
+
+# full-size originals (site uses the WebP copies)
+.image-originals/
+out/

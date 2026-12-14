@@ -15,7 +15,7 @@ const mono = JetBrains_Mono({
   variable: "--font-mono",
 });
 
-const SITE = "https://ruijiameng.com";
+const SITE = "https://gaming-planet.github.io";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

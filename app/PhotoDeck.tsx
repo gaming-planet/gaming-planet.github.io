@@ -8,10 +8,10 @@ import s from "./deck.module.css";
    and it flies off, then tucks in at the back of the pile. Drag is applied straight to the DOM. */
 
 const PHOTOS = [
-  { src: "/rui-jia-profile.jpg", alt: "Rui-Jia Meng at a desk", pos: "50% 49%" },
-  { src: "/rui-jia-cat.jpg", alt: "Rui-Jia Meng holding a black and white cat", pos: "50% 40%" },
-  { src: "/rui-jia-nyc-pair.jpg", alt: "Rui-Jia Meng above the New York skyline", pos: "42% 50%" },
-  { src: "/rui-jia-laptop.jpg", alt: "Rui-Jia Meng looking at a laptop", pos: "50% 30%" },
+  { src: "/rui-jia-profile.webp", alt: "Rui-Jia Meng at a desk", pos: "50% 49%" },
+  { src: "/rui-jia-cat.webp", alt: "Rui-Jia Meng holding a black and white cat", pos: "50% 40%" },
+  { src: "/rui-jia-nyc-pair.webp", alt: "Rui-Jia Meng above the New York skyline", pos: "42% 50%" },
+  { src: "/rui-jia-laptop.webp", alt: "Rui-Jia Meng looking at a laptop", pos: "50% 30%" },
 ];
 const N = PHOTOS.length;
 const THROW = 90; // px of drag that counts as a swipe
