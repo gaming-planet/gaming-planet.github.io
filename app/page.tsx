@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { workProjects } from "./Projects";
-import Pet from "./Pet";
 import PhotoDeck from "./PhotoDeck";
 import ClassicView from "./ClassicView";
 import ViewSwitch, { type View } from "./ViewSwitch";
@@ -624,7 +623,6 @@ export default function Home(){
   return <>
   {view==="classic"&&<ClassicView experience={experience} games={games} skills={skills}/>}
   <ViewSwitch view={view} onChange={setView}/>
-  {view==="creative"&&<Pet/>}
   <main className={styles.page} ref={page} hidden={view==="classic"}>
     <div className={styles.progress} style={{transform:`scaleX(${scroll})`}} aria-hidden="true"/>
     <div className={styles.grid} aria-hidden="true"/>
