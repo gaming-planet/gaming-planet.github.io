@@ -266,6 +266,74 @@ const LabSection = memo(function LabSection({onOpenGame}:{onOpenGame:(index:numb
   );
 });
 
+/* Experience with an Expanded / Compact switch. Compact = one horizontally scrollable row. */
+const ExperienceSection = memo(function ExperienceSection(){
+  const [mode,setMode]=useState<"full"|"compact">("full");
+  const rail=useRef<HTMLDivElement>(null);
+  const section=useRef<HTMLElement>(null);
+  const pick=(next:"full"|"compact")=>{
+    if(next===mode)return;
+    setMode(next);
+    // Keep the section in view when the page gets shorter.
+    requestAnimationFrame(()=>{const el=section.current;if(el&&el.getBoundingClientRect().top<0)el.scrollIntoView({behavior:"instant" as ScrollBehavior});});
+  };
+  const step=(dir:number)=>{const r=rail.current;if(r)r.scrollBy({left:dir*(r.clientWidth*.8),behavior:"smooth"});};
+  return (
+    <section className={styles.experience} id="experience" ref={section}>
+      <header>
+        <div>
+          <p>04 // EXPERIENCE</p>
+          <div className={styles.labTitle}>
+            <h2>Experience.</h2>
+            <div className={`${styles.labToggle} ${styles.expToggle}`} role="tablist" aria-label="Experience layout" data-mode={mode==="compact"?"games":"work"}>
+              <i aria-hidden="true"/>
+              <button type="button" role="tab" aria-selected={mode==="full"} onClick={()=>pick("full")}>Expanded</button>
+              <button type="button" role="tab" aria-selected={mode==="compact"} onClick={()=>pick("compact")}>Compact</button>
+            </div>
+          </div>
+        </div>
+        <p>Software engineering across AI workflows, data platforms, medical devices, and the web.</p>
+      </header>
+      {mode==="full"?
+      <div className={`${styles.experienceList} ${styles.expSwap}`} key="full">{experience.map((job,i)=>
+        <article key={`${job.company}-${job.role}`}>
+          <div className={styles.expMeta}>
+            <span>{String(i+1).padStart(2,"0")}</span>
+            <time>{job.period}</time>
+          </div>
+          <div className={styles.expBody}>
+            <h3>{job.company}</h3>
+            <p>{job.role}</p>
+            <ul>{job.points.map(point=><li key={point}>{point}</li>)}</ul>
+          </div>
+          <div className={styles.expAside}>
+            <i>{job.status}</i>
+            <div className={styles.expStack}>{job.stack.map(tech=><span key={tech}>{tech}</span>)}</div>
+          </div>
+        </article>
+      )}</div>
+      :
+      <div className={`${styles.expCompact} ${styles.expSwap}`} key="compact">
+        <div className={styles.expRail} ref={rail} tabIndex={0} aria-label="Experience, scroll sideways">
+          {experience.map((job,i)=>
+            <article key={`${job.company}-${job.role}`} className={styles.expCard}>
+              <div className={styles.expCardTop}><span>{String(i+1).padStart(2,"0")}</span><i data-now={job.status==="NOW"||undefined}>{job.status}</i></div>
+              <time>{job.period}</time>
+              <h3>{job.company}</h3>
+              <p>{job.role}</p>
+              <div className={styles.expStack}>{job.stack.map(tech=><span key={tech}>{tech}</span>)}</div>
+            </article>
+          )}
+        </div>
+        <div className={styles.expNav}>
+          <button type="button" onClick={()=>step(-1)} aria-label="Scroll left"><ChevronLeft size={18}/></button>
+          <button type="button" onClick={()=>step(1)} aria-label="Scroll right"><ChevronRight size={18}/></button>
+        </div>
+      </div>}
+    </section>
+  );
+});
+
 export default function Home(){
   const [scroll,setScroll]=useState(0);
   const [activeSection,setActiveSection]=useState("top");
@@ -682,29 +750,7 @@ export default function Home(){
       </article>
     </div>}
 
-    <section className={styles.experience} id="experience">
-      <header>
-        <div><p>04 // EXPERIENCE</p><h2>Experience.</h2></div>
-        <p>Software engineering across AI workflows, data platforms, medical devices, and the web.</p>
-      </header>
-      <div className={styles.experienceList}>{experience.map((job,i)=>
-        <article key={`${job.company}-${job.role}`}>
-          <div className={styles.expMeta}>
-            <span>{String(i+1).padStart(2,"0")}</span>
-            <time>{job.period}</time>
-          </div>
-          <div className={styles.expBody}>
-            <h3>{job.company}</h3>
-            <p>{job.role}</p>
-            <ul>{job.points.map(point=><li key={point}>{point}</li>)}</ul>
-          </div>
-          <div className={styles.expAside}>
-            <i>{job.status}</i>
-            <div className={styles.expStack}>{job.stack.map(tech=><span key={tech}>{tech}</span>)}</div>
-          </div>
-        </article>
-      )}</div>
-    </section>
+    <ExperienceSection/>
 
     <section className={styles.education} id="education">
       <header>
