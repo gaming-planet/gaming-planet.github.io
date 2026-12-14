@@ -28,11 +28,11 @@ export const workProjects: WorkProject[] = [
   },
   {
     id: "03",
-    kinds: "ML · DATA",
+    kinds: "FULL-STACK",
     where: "Project",
-    title: "Pipeline Anomaly Detector",
-    line: "Flags unusual values in incoming data before they reach dashboards, using statistical checks and an Isolation Forest model.",
-    stack: ["Python", "SQL", "BigQuery", "scikit-learn"],
+    title: "Office Hours Scheduler",
+    line: "A booking app where students reserve office-hour slots with TAs and professors: live availability, no double-booking, and email reminders.",
+    stack: ["React", "Node.js", "PostgreSQL", "REST API"],
   },
   {
     id: "04",
