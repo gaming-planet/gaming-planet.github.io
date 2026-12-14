@@ -1,0 +1,49 @@
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  background: #090909;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans), "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; color: inherit; }
+img, svg { display: block; }
+
+::selection { background: #ffad91; color: #101010; }
+
+/* One consistent, visible keyboard ring across the whole page. */
+:focus-visible {
+  outline: 2px solid #ffad91;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+:focus:not(:focus-visible) { outline: none; }
+
+.skipLink {
+  position: fixed;
+  z-index: 300;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.7rem 1rem;
+  color: #101010;
+  background: #ffad91;
+  font: 700 0.72rem/1 var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.1em;
+  transform: translateY(-160%);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.skipLink:focus-visible { transform: translateY(0); }

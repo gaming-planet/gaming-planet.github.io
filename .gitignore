@@ -1,0 +1,26 @@
+# dependencies & build output
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# env / secrets
+.env*
+
+# local-only working files (kept on disk, not published)
+.claude/
+.design-backup-*/
+recovered-from-playbook/
+pnpm-lock.yaml
+script.js
+styles.css
+static-preview.html
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# OneDrive keeps this one cloud-only; not needed for the site
+CLAUDE.md
