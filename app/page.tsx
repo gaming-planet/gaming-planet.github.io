@@ -716,7 +716,7 @@ export default function Home(){
         <article className={styles.degree}>
           <div className={styles.degreeTop}><time>MAY 2026</time><i>DEGREE</i></div>
           <h3>McGill University</h3>
-          <p>Bachelor of Software Engineering</p>
+          <p>Software Engineering</p>
           <ul><li>Minor in Statistics</li><li>Montréal, QC</li></ul>
         </article>
         <div className={styles.skills}>
