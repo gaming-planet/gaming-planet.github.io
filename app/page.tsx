@@ -239,9 +239,8 @@ const LabSection = memo(function LabSection({onOpenGame}:{onOpenGame:(index:numb
       <span key={lab} className={styles.labWipe} aria-hidden="true"/>
       <div className={`${styles.gameGrid} ${styles.labPanel}`} id="lab-work" role="tabpanel" aria-labelledby="lab-tab-work" data-active={lab==="work"||undefined} inert={lab!=="work"}>
         {workProjects.map(item=><article className={`${styles.gameTile} ${styles.workTile}`} key={item.id}>
-          <span className={`${styles.tileCover} ${styles.workMark}`} aria-hidden="true"><b>{item.id}</b><small>{item.kinds}</small></span>
           <span className={styles.tileBody}>
-            <small>{item.id} <i/> {item.where.toUpperCase()}</small>
+            <small>{item.id} <i/> {item.where.toUpperCase()} · {item.kinds}</small>
             <b>{item.title}</b>
             <em>{item.line}</em>
             <span className={styles.tileStack}>{item.stack.map(tech=><span key={tech}>{tech}</span>)}</span>

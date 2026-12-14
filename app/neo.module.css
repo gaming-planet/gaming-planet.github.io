@@ -2276,3 +2276,6 @@
 .introVisual { aspect-ratio: auto; transform: none; width: min(100%, 380px); }
 .introVisual::before { display: none; }
 @media (max-width: 600px) { .introVisual { display: block; justify-self: center; } }
+
+/* Work projects: plain text rows, no number plate. */
+.gameTile.workTile { grid-template-columns: minmax(0, 1fr); min-height: 0; }
