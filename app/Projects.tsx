@@ -12,11 +12,11 @@ export type WorkProject = {
 export const workProjects: WorkProject[] = [
   {
     id: "01",
-    kinds: "ML · DATA",
+    kinds: "SYSTEMS",
     where: "Project",
-    title: "Rent Price Forecaster",
-    line: "Gradient-boosted model that predicts rent from unit features, with a reproducible Python feature pipeline and clear error analysis.",
-    stack: ["Python", "scikit-learn", "XGBoost", "Pandas"],
+    title: "Operating System from Scratch",
+    line: "A small OS written in C: an interactive shell, process scheduling, demand-paged memory management and a simple file system.",
+    stack: ["C", "Linux", "Memory management", "Scheduling"],
   },
   {
     id: "02",
