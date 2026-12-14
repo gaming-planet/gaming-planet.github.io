@@ -779,7 +779,6 @@ export default function Home(){
             <h2>Have a hard problem?<br/><span>Send the signal.</span></h2>
           </div>
           <dl className={styles.footerStatus}>
-            <div><dt>STATUS</dt><dd className={styles.live}><i/>Open to work</dd></div>
             <div><dt>BASED</dt><dd>Montréal, QC</dd></div>
             <div><dt>LOCAL TIME</dt><dd><time suppressHydrationWarning>{localTime ?? "--:--"}</time></dd></div>
             <div><dt>LANGUAGES</dt><dd>EN · FR · 中文</dd></div>
